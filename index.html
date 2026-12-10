@@ -1,156 +1,311 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sultan Ayed | باحث ومتخصص في الأمن السيبراني </title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سلطان بن عايد | باحث في الأمن السيبراني · مدرب تقني</title>
+<meta name="description" content="م. سلطان بن عايد — باحث في الأمن السيبراني، متخصص في كشف التزييف الصوتي وأمن أنظمة تحويل النص إلى كلام، ومدرب تقني في المؤسسة العامة للتدريب التقني والمهني.">
+<meta property="og:title" content="سلطان بن عايد | باحث في الأمن السيبراني">
+<meta property="og:description" content="كشف التزييف الصوتي · أمن TTS العربي · التوعية السيبرانية · التقنية التعليمية">
+<meta property="og:image" content="profile1.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --bg:#0C1320; --bg2:#0F1828; --card:#131D2F; --card2:#17233A;
+  --line:rgba(150,175,210,.16); --line2:rgba(150,175,210,.28);
+  --text:#E8EDF3; --muted:#97A5BB; --dim:#6F7E95;
+  --blue:#7EA6D8; --teal:#7FB8B0;
+  --grad:linear-gradient(90deg,#7EA6D8,#7FB8B0);
+  --r:16px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans Arabic',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.8;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse 50% 40% at 85% 0%,rgba(126,166,216,.10),transparent 70%),
+             radial-gradient(ellipse 40% 40% at 0% 60%,rgba(127,184,176,.07),transparent 70%)}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+.mono{font-family:'IBM Plex Mono',monospace}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(12,19,32,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700}
+.logo b{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-family:'IBM Plex Mono';font-size:14px;
+  border:1px solid var(--line2);background:var(--card);color:var(--blue)}
+.links{display:flex;gap:26px;font-size:15px;color:var(--muted)}
+.links a:hover{color:var(--text)}
+.menu{display:none;background:none;border:0;color:var(--text);font-size:20px;cursor:pointer}
+
+/* hero */
+.hero{padding:80px 0 50px}
+.hero .wrap{display:grid;grid-template-columns:1.35fr 1fr;gap:50px;align-items:center}
+.hello{color:var(--muted);font-size:18px}
+h1{font-size:54px;line-height:1.25;font-weight:700;margin:4px 0 10px}
+.role{font-size:22px;font-weight:600;margin-bottom:18px}
+.role span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:16.5px;max-width:580px}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13.5px;font-weight:600;color:#BFDDD8;
+  padding:6px 14px;border-radius:999px;border:1px solid rgba(127,184,176,.35);background:rgba(127,184,176,.08)}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stat{min-width:118px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center}
+.stat b{display:block;font-size:24px;line-height:1.3;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-family:'IBM Plex Mono';font-weight:500}
+.stat small{color:var(--muted);font-size:12.5px}
+.social{display:flex;gap:10px;margin-top:24px}
+.social a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line2);color:var(--blue);font-size:17px;transition:.25s}
+.social a:hover{background:var(--blue);color:var(--bg);border-color:var(--blue);transform:translateY(-3px)}
+.photo{justify-self:center;position:relative;width:330px;height:330px}
+.photo:before{content:"";position:absolute;inset:-14px;border-radius:50%;border:1px dashed var(--line2)}
+.photo:after{content:"";position:absolute;inset:-1px;border-radius:50%;padding:3px;background:var(--grad);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.photo img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:#fff}
+.photo .chip{position:absolute;bottom:-4px;left:6px;z-index:2;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.photo .chip i{color:var(--teal)}
+
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:16px 0;overflow:hidden;position:relative;z-index:1;
+  -webkit-mask:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+.track{display:flex;gap:12px;width:max-content;animation:mq 40s linear infinite}
+.track span{font-size:14px;color:var(--muted);padding:6px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg2);white-space:nowrap}
+.track span:before{content:"●";color:var(--teal);font-size:8px;margin-left:8px;vertical-align:2px}
+@keyframes mq{to{transform:translateX(50%)}}
+
+/* sections */
+section{padding:80px 0}
+.head{margin-bottom:36px}
+.eyebrow{font-family:'IBM Plex Mono';font-size:12.5px;letter-spacing:.2em;color:var(--teal)}
+h2{font-size:32px;line-height:1.4;margin-top:4px}
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:30px}
+.about p{color:var(--muted);font-size:16.5px;margin-bottom:12px}
+.facts{display:grid;gap:12px}
+.fact{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.fact i{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:rgba(126,166,216,.1);color:var(--blue);flex-shrink:0}
+.fact small{display:block;color:var(--dim);font-size:12.5px;line-height:1.4}
+.fact b{font-weight:600;font-size:15px}
+
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.card{padding:24px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);transition:.25s}
+.card:hover{border-color:var(--line2);transform:translateY(-4px)}
+.card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:19px;margin-bottom:16px;
+  background:rgba(127,184,176,.1);color:var(--teal)}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:14.5px;line-height:1.75}
+
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px}
+.filters button{font-family:inherit;font-size:14px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.filters button.on{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:600}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.proj{display:flex;flex-direction:column;padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);transition:.25s}
+.proj:hover{border-color:rgba(126,166,216,.45);transform:translateY(-4px);background:var(--card2)}
+.proj .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.proj .ic{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;background:rgba(126,166,216,.1);color:var(--blue);font-size:17px}
+.proj .tag{font-size:11.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.proj h3{font-size:17.5px;line-height:1.5}
+.proj p{color:var(--muted);font-size:14.5px;line-height:1.75;margin:6px 0 16px;flex:1}
+.proj .go{font-size:13.5px;color:var(--blue);font-weight:600;display:flex;align-items:center;gap:6px}
+.proj:hover .go i{transform:translateX(-4px)}
+.proj .go i{transition:.25s}
+.proj.hide{display:none}
+
+.tl{display:grid;grid-template-columns:1fr 1fr;gap:30px}
+.tl h3{font-size:18px;margin-bottom:16px;display:flex;align-items:center;gap:10px;color:var(--blue)}
+.item{position:relative;padding:0 26px 24px 0;border-right:1px solid var(--line2)}
+.item:last-child{padding-bottom:0}
+.item:before{content:"";position:absolute;right:-6px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:2px solid var(--teal)}
+.item .when{font-family:'IBM Plex Mono';font-size:12.5px;color:var(--teal)}
+.item b{display:block;font-size:16px;line-height:1.6}
+.item p{color:var(--muted);font-size:14.5px}
+
+.contact{text-align:center;padding:50px 30px;border-radius:24px;border:1px solid var(--line);
+  background:radial-gradient(ellipse at top,rgba(126,166,216,.10),transparent 70%),var(--card)}
+.contact p{color:var(--muted);max-width:520px;margin:8px auto 24px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:12px 26px;border-radius:12px;background:var(--blue);color:var(--bg);font-weight:700;transition:.25s}
+.btn:hover{background:#9BBCE4}
+.contact .social{justify-content:center}
+footer{padding:30px 0 40px;text-align:center;color:var(--dim);font-size:13.5px}
+
+.reveal{opacity:0;transform:translateY(18px);transition:.7s ease}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:960px){
+  .hero .wrap,.about,.tl{grid-template-columns:1fr}
+  .photo{order:-1;width:240px;height:240px}
+  .grid4{grid-template-columns:repeat(2,1fr)}
+  .grid3{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:42px}
+}
+@media(max-width:640px){
+  .links{display:none;position:absolute;top:66px;right:0;left:0;flex-direction:column;gap:0;background:var(--bg2);border-bottom:1px solid var(--line)}
+  .links.open{display:flex}
+  .links a{padding:14px 24px;border-top:1px solid var(--line)}
+  .menu{display:block}
+  .hero{padding-top:44px}
+  h1{font-size:36px}
+  .role{font-size:19px}
+  .grid4,.grid3{grid-template-columns:1fr}
+  .stats{display:grid;grid-template-columns:1fr 1fr}.stat{min-width:0}
+  section{padding:60px 0}
+  h2{font-size:26px}
+}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.reveal{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
-    <audio id="bgMusic"  preload="auto">
-        <source src="sound.mp3" type="audio/mpeg">
-    </audio>
+<nav>
+ <div class="wrap">
+  <a href="#top" class="logo"><b>SA</b><span>سلطان بن عايد</span></a>
+  <div class="links" id="links">
+   <a href="#about">نبذة</a><a href="#focus">المجالات</a><a href="#projects">المشاريع</a><a href="#journey">المسيرة</a><a href="#contact">تواصل</a>
+  </div>
+  <button class="menu" aria-label="القائمة" onclick="document.getElementById('links').classList.toggle('open')"><i class="fas fa-bars"></i></button>
+ </div>
+</nav>
 
-    <div id="particles-js" style="position: fixed; width: 100%; height: 100%; top: 0; left: 0; z-index: 0;"></div>
+<header class="hero" id="top">
+ <div class="wrap">
+  <div>
+   <div class="hello">مرحباً، أنا</div>
+   <h1>م. سلطان بن عايد</h1>
+   <div class="role"><span>باحث في الأمن السيبراني</span> · مدرب تقني</div>
+   <p class="lead">أبحث في كشف التزييف الصوتي العربي وأمن أنظمة تحويل النص إلى كلام (TTS)، وأدرّب في الأمن السيبراني منذ 2018. أصنع محتوى للتوعية السيبرانية، وأبني منصات وأدوات تعليمية تخدم المتحدثين بالعربية.</p>
+   <div class="badge"><i></i>مدرب ومقيّم أمن سيبراني @ المؤسسة العامة للتدريب التقني والمهني</div>
+   <div class="stats">
+    <div class="stat"><b>+8</b><small>سنوات في التدريب</small></div>
+    <div class="stat"><b>PhD</b><small>باحث دكتوراه</small></div>
+    <div class="stat"><b>MSc</b><small>UTS · مرتبة الشرف</small></div>
+    <div class="stat"><b>+10</b><small>مشاريع وأدوات</small></div>
+   </div>
+   <div class="social">
+    <a href="https://www.linkedin.com/in/sultanayed" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://x.com/SU2TAN" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="https://t.me/SULTAN_AYED" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+    <a href="https://github.com/Sultan-Ayed" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+    <a href="https://snapchat.com/t/JUVDv1Kr" target="_blank" rel="noopener" aria-label="Snapchat"><i class="fa-brands fa-snapchat"></i></a>
+    <a href="mailto:sultanayedalotaibi@hotmail.com" aria-label="البريد"><i class="fas fa-envelope"></i></a>
+   </div>
+  </div>
+  <div class="photo">
+   <img src="profile1.jpg" alt="م. سلطان بن عايد">
+   <div class="chip"><i class="fas fa-location-dot"></i>الرياض، السعودية</div>
+  </div>
+ </div>
+</header>
 
-    <div class="cursor-dot"></div>
-    <div class="cursor-outline"></div>
+<div class="marquee"><div class="track" id="track">
+ <span>Deepfake Detection</span><span>Arabic TTS Security</span><span>Speech Anti-Spoofing</span><span>Security Awareness</span><span>Social Engineering</span><span>Risk Management</span><span>Technical Training</span><span>Academic Research</span><span>EdTech</span><span>Python</span><span>JavaScript</span><span>Cloudflare Workers</span><span>GitHub Pages</span><span>AI Applications</span>
+</div></div>
 
-    <div class="bio-container">
-        <div class="profile-wrapper">
-            <img src="profile1.jpg" alt="Sultan Ayed" class="profile-img">
-        </div>
-        
-        <h1>سلطان بن عايد <i class="fas fa-check-circle verified"></i></h1>
-        
-        <p class="tagline">
-            <span id="typewriter"></span>
-        </p>
+<section id="about">
+ <div class="wrap about reveal">
+  <div>
+   <div class="head"><div class="eyebrow">ABOUT</div><h2>نبذة عني</h2></div>
+   <p>باحث في الأمن السيبراني، ومتخصص في التدريب والتعليم. يركّز بحثي في الدكتوراه على <b style="color:var(--text)">كشف الصوت العربي المزيّف</b> وحماية أنظمة تحويل النص إلى كلام من إساءة الاستخدام، في وقت صار فيه الصوت الموثوق ما يثبت هوية المتكلّم.</p>
+   <p>أعمل مدرباً ومقيّماً للأمن السيبراني في المؤسسة العامة للتدريب التقني والمهني منذ 2018، ومهتم بنشر الوعي السيبراني في المجتمع، ومتابعة أحدث الأبحاث في الأمن السيبراني والذكاء الاصطناعي، وتحويلها إلى محتوى وأدوات يستفيد منها الجميع.</p>
+  </div>
+  <div class="facts">
+   <div class="fact"><i class="fas fa-microscope"></i><div><small>البحث الحالي</small><b>كشف التزييف الصوتي العربي وأمن TTS</b></div></div>
+   <div class="fact"><i class="fas fa-graduation-cap"></i><div><small>المؤهل</small><b>ماجستير الأمن السيبراني · UTS أستراليا</b></div></div>
+   <div class="fact"><i class="fas fa-award"></i><div><small>التميّز</small><b>مرتبة الشرف الأولى · Dean's List 2025</b></div></div>
+   <div class="fact"><i class="fas fa-chalkboard-user"></i><div><small>العمل</small><b>مدرب أمن سيبراني · TVTC</b></div></div>
+  </div>
+ </div>
+</section>
 
-        <div class="social-icons">
-            <a href="https://x.com/SU2TAN" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
-            <a href="https://t.me/SULTAN_AYED" target="_blank"><i class="fa-brands fa-telegram"></i></a>
-            <a href="https://linkedin.com/in/sultan-ayed-6502aa156" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://snapchat.com/t/JUVDv1Kr" target="_blank"><i class="fa-brands fa-snapchat"></i></a>
-        </div>
+<section id="focus" style="padding-top:0">
+ <div class="wrap">
+  <div class="head reveal"><div class="eyebrow">FOCUS AREAS</div><h2>مجالات التركيز</h2></div>
+  <div class="grid4">
+   <div class="card reveal"><div class="ic"><i class="fas fa-wave-square"></i></div><h3>كشف التزييف الصوتي</h3><p>تمييز الكلام المولّد بالذكاء الاصطناعي عن الصوت البشري الحقيقي، مع التركيز على اللغة العربية.</p></div>
+   <div class="card reveal"><div class="ic"><i class="fas fa-microphone-lines"></i></div><h3>أمن أنظمة TTS</h3><p>دراسة مخاطر أنظمة تحويل النص إلى كلام وطرق حمايتها من الانتحال والاحتيال الصوتي.</p></div>
+   <div class="card reveal"><div class="ic"><i class="fas fa-shield-halved"></i></div><h3>التوعية السيبرانية</h3><p>محتوى عربي مبسّط يشرح الحوادث والتهديدات الحقيقية، مثل الاحتيال بمكالمات الفيديو المزيّفة.</p></div>
+   <div class="card reveal"><div class="ic"><i class="fas fa-laptop-code"></i></div><h3>التقنية التعليمية</h3><p>منصات وأدوات تعليمية تخدم المتدربين والمتعلمين العرب، من تعلّم الإنجليزية إلى إدارة الدورات.</p></div>
+  </div>
+ </div>
+</section>
 
-        <div class="links-list">
-            <button class="link-item" onclick="openPopup('about')">
-                <i class="fas fa-shield-halved"></i>
-                <span>نبذة عني</span>
-            </button>
-            <button class="link-item" onclick="openPopup('edu')">
-                <i class="fas fa-user-graduate"></i>
-                <span>المؤهلات العلمية</span>
-            </button>
-            <button class="link-item" onclick="openPopup('exp')">
-                <i class="fas fa-laptop-code"></i>
-                <span>الخبرات العملية</span>
-            </button>
-            <button class="link-item" onclick="window.location.href='mailto:sultanayedalotaibi@hotmail.com'">
-                <i class="fas fa-envelope-open-text"></i>
-                <span>تواصل مباشر</span>
-            </button>
-        </div>
-    </div>
+<section id="projects" style="padding-top:20px">
+ <div class="wrap">
+  <div class="head reveal"><div class="eyebrow">PROJECTS</div><h2>المشاريع</h2></div>
+  <div class="filters reveal" id="filters">
+   <button class="on" data-f="all">الكل</button>
+   <button data-f="sec">الأمن والبحث</button>
+   <button data-f="edu">منصات تعليمية</button>
+   <button data-f="tool">أدوات</button>
+  </div>
+  <div class="grid3" id="grid">
+   <a class="proj reveal" data-c="sec" href="https://sultan-ayed.github.io/Research-Lens-AI/" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-magnifying-glass-chart"></i></div><span class="tag">AI · Research</span></div><h3>Research Lens AI</h3><p>مساعد بحثي يحلل الأوراق العلمية ويربطها برسالة الباحث، ويطلع تقريراً جاهزاً للتحميل.</p><span class="go">فتح المشروع <i class="fas fa-arrow-left"></i></span></a>
+   <a class="proj reveal" data-c="sec" href="https://sultan-ayed.github.io/researcher-journey/" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-route"></i></div><span class="tag">دليل مجاني</span></div><h3>رحلة الباحث العلمي</h3><p>دليل بصري عربي من 50 صفحة عن البحث العلمي من الفكرة إلى النشر، مع قوالب Word وExcel.</p><span class="go">فتح المشروع <i class="fas fa-arrow-left"></i></span></a>
+   <a class="proj reveal" data-c="sec" href="https://sultan-ayed.github.io/signal-cyber-feed/" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-satellite-dish"></i></div><span class="tag">Cyber News</span></div><h3>SIGNAL · أخبار الأمن السيبراني</h3><p>تغذية أخبار تتحدّث تلقائياً كل ساعة، وتصيغ كل خبر كمنشور LinkedIn بالعربي والإنجليزي.</p><span class="go">فتح المشروع <i class="fas fa-arrow-left"></i></span></a>
+   <a class="proj reveal" data-c="edu" href="https://fromherely.com" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-book-open"></i></div><span class="tag">منصة</span></div><h3>FROM HERE · من هنا</h3><p>منصة تعلّم الإنجليزية للمتحدثين بالعربية عبر قصص متدرّجة: 10 كلمات، 10 جمل، 10 دقائق يومياً.</p><span class="go">زيارة المنصة <i class="fas fa-arrow-left"></i></span></a>
+   <a class="proj reveal" data-c="edu" href="https://lms.fromherely.com" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-chalkboard-user"></i></div><span class="tag">LMS</span></div><h3>From Here Learn</h3><p>منصة تدريب خفيفة للمدربين ومتدربيهم: دخول عبر تيليجرام، شُعب برموز انضمام، وجدول أسبوعي.</p><span class="go">زيارة المنصة <i class="fas fa-arrow-left"></i></span></a>
+   <a class="proj reveal" data-c="edu" href="https://sultan-ayed.github.io/moalam-initiative/" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-bookmark"></i></div><span class="tag">مبادرة</span></div><h3>مبادرة مُعْلَم</h3><p>علامتك الأولى في سيرتك المهنية: مبادرة لدعم بداية المسيرة المهنية.</p><span class="go">فتح المشروع <i class="fas fa-arrow-left"></i></span></a>
+   <a class="proj reveal" data-c="tool" href="https://sultan-ayed.github.io/english-sentence-analyzer/" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-spell-check"></i></div><span class="tag">NLP</span></div><h3>محلل الجملة الإنجليزية</h3><p>يفكك الجملة لأقسام الكلام، ويكشف الزمن وتصريف الفعل، مع ترجمة عربية.</p><span class="go">فتح الأداة <i class="fas fa-arrow-left"></i></span></a>
+   <a class="proj reveal" data-c="tool" href="https://sultan-ayed.github.io/shadow-english/" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-headphones"></i></div><span class="tag">Speaking</span></div><h3>Shadow English</h3><p>تعلّم الإنجليزية بتقنية الشادوينج: استمع وكرّر لتحسين النطق والطلاقة.</p><span class="go">فتح الأداة <i class="fas fa-arrow-left"></i></span></a>
+   <a class="proj reveal" data-c="tool" href="https://sultan-ayed.github.io/yanmu-word-builder/" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-seedling"></i></div><span class="tag">Vocabulary</span></div><h3>ينمو ويُتقن</h3><p>تعلّم الكلمات الإنجليزية مقطعاً مقطعاً بطريقة تدريجية.</p><span class="go">فتح الأداة <i class="fas fa-arrow-left"></i></span></a>
+   <a class="proj reveal" data-c="tool" href="https://sultan-ayed.github.io/mustakhlas-book-summaries/" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-book"></i></div><span class="tag">Reading</span></div><h3>مُستخلص</h3><p>خلاصة كتاب كل يوم بالعربي، في قراءة قصيرة ومركّزة.</p><span class="go">فتح المشروع <i class="fas fa-arrow-left"></i></span></a>
+   <a class="proj reveal" data-c="tool" href="https://sultan-ayed.github.io/cv-builder/" target="_blank" rel="noopener"><div class="top"><div class="ic"><i class="fas fa-file-lines"></i></div><span class="tag">Free</span></div><h3>منشئ السيرة الذاتية</h3><p>أداة مجانية لإنشاء سيرة ذاتية احترافية مباشرة من المتصفح.</p><span class="go">فتح الأداة <i class="fas fa-arrow-left"></i></span></a>
+  </div>
+ </div>
+</section>
 
-    <div id="popupOverlay" class="popup-overlay" onclick="closePopup()">
-        <div class="popup-content" onclick="event.stopPropagation()">
-            <span class="close-btn" onclick="closePopup()">&times;</span>
-            <div id="popupBody"></div>
-        </div>
-    </div>
+<section id="journey" style="padding-top:20px">
+ <div class="wrap">
+  <div class="head reveal"><div class="eyebrow">JOURNEY</div><h2>المسيرة</h2></div>
+  <div class="tl">
+   <div class="reveal">
+    <h3><i class="fas fa-graduation-cap"></i>التعليم</h3>
+    <div class="item"><span class="when">حالياً</span><b>دكتوراه في الأمن السيبراني</b><p>بحث في كشف التزييف الصوتي العربي وأمن أنظمة TTS</p></div>
+    <div class="item"><span class="when">UTS · أستراليا</span><b>ماجستير الأمن السيبراني</b><p>جامعة سيدني للتكنولوجيا · مرتبة الشرف الأولى · Dean's List 2025</p></div>
+   </div>
+   <div class="reveal">
+    <h3><i class="fas fa-briefcase"></i>الخبرات</h3>
+    <div class="item"><span class="when">2018 – الآن</span><b>مدرب ومقيّم أمن سيبراني</b><p>المؤسسة العامة للتدريب التقني والمهني</p></div>
+    <div class="item"><span class="when">سابقاً</span><b>موظف حكومي</b><p>بنك التنمية الاجتماعية</p></div>
+    <div class="item"><span class="when">سابقاً</span><b>القطاع الخاص</b><p>شركة المسار (ساهر)</p></div>
+   </div>
+  </div>
+ </div>
+</section>
 
-    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+<section id="contact" style="padding-top:20px">
+ <div class="wrap">
+  <div class="contact reveal">
+   <div class="eyebrow">CONTACT</div>
+   <h2>خلّنا نتواصل</h2>
+   <p>للتعاون البحثي، أو الدورات التدريبية، أو المحاضرات التوعوية في الأمن السيبراني.</p>
+   <a class="btn" href="mailto:sultanayedalotaibi@hotmail.com"><i class="fas fa-envelope"></i>راسلني</a>
+   <div class="social" style="margin-top:22px">
+    <a href="https://www.linkedin.com/in/sultanayed" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    <a href="https://x.com/SU2TAN" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
+    <a href="https://t.me/SULTAN_AYED" target="_blank" rel="noopener" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
+    <a href="https://github.com/Sultan-Ayed" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+   </div>
+  </div>
+ </div>
+</section>
 
-    <script>
-        // --- 1. تأثير الكتابة المتكررة (Loop Typewriter) بدون خط واقف ---
-        const text = " باحث ومتخصص في الأمن السيبراني ";
-        const typewriterElement = document.getElementById("typewriter");
-        let charIndex = 0;
-        let isDeleting = false;
-        let typeSpeed = 150;
+<footer>© <span id="y"></span> م. سلطان بن عايد · باحث في الأمن السيبراني</footer>
 
-        function typeWriter() {
-            if (isDeleting) {
-                typewriterElement.textContent = text.substring(0, charIndex - 1);
-                charIndex--;
-                typeSpeed = 100; // سرعة المسح
-            } else {
-                typewriterElement.textContent = text.substring(0, charIndex + 1);
-                charIndex++;
-                typeSpeed = 200; // سرعة الكتابة
-            }
-
-            if (!isDeleting && charIndex === text.length) {
-                isDeleting = true;
-                typeSpeed = 2000; // مدة بقاء النص مكتمل
-            } else if (isDeleting && charIndex === 0) {
-                isDeleting = false;
-                typeSpeed = 500;
-            }
-
-            setTimeout(typeWriter, typeSpeed);
-        }
-
-        window.onload = typeWriter;
-
-        // --- 2. كود التشغيل التلقائي للصوت ---
-        const audio = document.getElementById('bgMusic');
-        const startAudio = () => {
-            audio.play().then(() => {
-                ['click', 'touchstart', 'mousemove', 'scroll'].forEach(evt => 
-                    document.removeEventListener(evt, startAudio));
-            }).catch(error => console.log("بانتظار التفاعل..."));
-        };
-        ['click', 'touchstart', 'mousemove', 'scroll'].forEach(evt => 
-            document.addEventListener(evt, startAudio));
-
-        // --- 3. كود جزيئات الخلفية ---
-        particlesJS('particles-js', {
-            "particles": {
-                "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
-                "color": { "value": "#d4af37" }, 
-                "shape": { "type": "circle" },
-                "opacity": { "value": 0.5 },
-                "size": { "value": 3, "random": true },
-                "line_linked": { "enable": true, "distance": 150, "color": "#d4af37", "opacity": 0.4, "width": 1 },
-                "move": { "enable": true, "speed": 2, "out_mode": "out" }
-            },
-            "interactivity": {
-                "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" } }
-            },
-            "retina_detect": true
-        });
-
-        // --- 4. محتوى النوافذ المنبثقة ---
-        const content = {
-            about: `<i class="fas fa-shield-halved" style="font-size: 40px; color: #d4af37; margin-bottom: 15px;"></i><h2 style="color:#d4af37">نبذة عني</h2><p style="line-height: 1.8; text-align: justify; font-size: 15px;">باحث في الأمن السيبراني، ومختص في التدريب والتعليم. مهتم بنشر الوعي السيبراني في المجتمع، ومتابعة آخر البحوث العلمية المتخصصة في الجانب السيبراني والذكاء الاصطناعي.</p>`,
-            edu: `<i class="fas fa-user-graduate" style="font-size: 40px; color: #d4af37; margin-bottom: 15px;"></i><h2 style="color:#d4af37">المؤهلات العلمية</h2><p style="line-height: 2;"><strong>ماجستير الأمن السيبراني</strong><br>بمرتبة الشرف الأولى<br>جامعة سيدني للتكنولوجيا (UTS) - أستراليا</p>`,
-            exp: `<i class="fas fa-laptop-code" style="font-size: 40px; color: #d4af37; margin-bottom: 15px;"></i><h2 style="color:#d4af37">الخبرات العملية</h2><p style="line-height: 1.8; font-size: 15px;">محاضر في المؤسسة العامة للتدريب التقني والمهني<br>موظف حكومي سابق في بنك التنمية الاجتماعية<br>موظف قطاع خاص (شركة المسار - ساهر)</p>`
-        };
-
-        function openPopup(id) {
-            document.getElementById('popupBody').innerHTML = content[id];
-            document.getElementById('popupOverlay').style.display = 'flex';
-        }
-
-        function closePopup() {
-            document.getElementById('popupOverlay').style.display = 'none';
-        }
-
-        // --- 5. كود مؤشر الماوس ---
-        const dot = document.querySelector(".cursor-dot");
-        const outline = document.querySelector(".cursor-outline");
-        window.addEventListener("mousemove", (e) => {
-            dot.style.left = e.clientX + "px";
-            dot.style.top = e.clientY + "px";
-            outline.animate({ left: e.clientX + "px", top: e.clientY + "px" }, { duration: 500, fill: "forwards" });
-        });
-    </script>
+<script>
+document.getElementById('y').textContent=new Date().getFullYear();
+// duplicate marquee for seamless loop
+const t=document.getElementById('track');t.innerHTML+=t.innerHTML;
+// filters
+document.getElementById('filters').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  document.querySelectorAll('#filters button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('#grid .proj').forEach(p=>p.classList.toggle('hide',b.dataset.f!=='all'&&p.dataset.c!==b.dataset.f));
+});
+// reveal on scroll
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+// close mobile menu on link
+document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
+</script>
 </body>
 </html>
-
