@@ -109,6 +109,24 @@ h2{font-size:32px;line-height:1.4;margin-top:4px}
 .filters button{font-family:inherit;font-size:14px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
 .filters button.on{background:var(--blue);color:var(--bg);border-color:var(--blue);font-weight:600}
 .cert h3{font-size:17px}.more{display:block}.more .go{font-size:13.5px;color:var(--blue);font-weight:600;display:flex;align-items:center;gap:6px}
+.crs-sum{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:30px}
+.crs-sum div{padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center}
+.crs-sum b{display:block;direction:ltr;font-family:'IBM Plex Mono';font-weight:500;font-size:28px;line-height:1.3;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.crs-sum small{color:var(--muted);font-size:13.5px}
+.crs-h{font-size:18px;color:var(--blue);margin-bottom:14px}
+.crs-feat .card{padding:20px}.crs-feat h3{font-size:16px;line-height:1.6}
+.yr{display:inline-block;direction:ltr;font-family:'IBM Plex Mono';font-size:12px;color:var(--teal);margin-bottom:6px}
+.crs-all{margin-top:22px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
+.crs-all summary{cursor:pointer;padding:16px 20px;font-weight:600;color:var(--blue);display:flex;gap:10px;align-items:center;list-style:none}
+.crs-all summary::-webkit-details-marker{display:none}
+.crs-all summary:after{content:"\f078";font-family:"Font Awesome 6 Free";font-weight:900;margin-inline-start:auto;font-size:12px;transition:.25s}
+.crs-all[open] summary:after{transform:rotate(180deg)}
+.cgrp{padding:6px 20px 18px}
+.cgrp h4{font-size:14.5px;color:var(--teal);margin:10px 0 8px;display:flex;gap:8px;align-items:center}
+.crow{display:flex;gap:14px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14.5px}
+.crow span:first-child{flex:1}
+.crow .m{font-family:'IBM Plex Mono';font-size:12px;color:var(--dim);white-space:nowrap;direction:ltr}
+@media(max-width:640px){.crs-sum{grid-template-columns:1fr 1fr 1fr}.crs-sum b{font-size:19px}.crs-sum div{padding:12px 6px}}
 .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
 .proj{display:flex;flex-direction:column;padding:22px;border-radius:var(--r);border:1px solid var(--line);background:var(--card);transition:.25s}
 .proj:hover{border-color:rgba(126,166,216,.45);transform:translateY(-4px);background:var(--card2)}
@@ -303,6 +321,30 @@ footer{padding:30px 0 40px;text-align:center;color:var(--dim);font-size:13.5px}
  </div>
 </section>
 
+<section id="courses" style="padding-top:20px">
+ <div class="wrap">
+  <div class="head reveal"><div class="eyebrow">TRAINING COURSES</div><h2 data-k="h_crs">الدورات التدريبية</h2></div>
+  <div class="crs-sum reveal">
+   <div><b>35</b><small data-k="cs1">دورة تدريبية</small></div>
+   <div><b>100+</b><small data-k="cs2">يوم تدريبي</small></div>
+   <div><b>2018–2026</b><small data-k="cs3">تعلّم مستمر</small></div>
+  </div>
+  <h3 class="crs-h reveal" data-k="crs_feat">أبرز الدورات</h3>
+  <div class="grid3 crs-feat">
+   <div class="card reveal"><span class="yr">2022 · 5d</span><h3 data-k="cf1">رحلة التحول الرقمي وحوكمة الأمن السيبراني</h3></div>
+   <div class="card reveal"><span class="yr">2026 · 4d</span><h3 data-k="cf2">الحوكمة وإدارة المخاطر والالتزام في القطاع الحكومي</h3></div>
+   <div class="card reveal"><span class="yr">2026 · 3d</span><h3 data-k="cf3">حوكمة وإدارة البيانات وحماية البيانات الشخصية</h3></div>
+   <div class="card reveal"><span class="yr">2022 · 3d</span><h3 data-k="cf4">الاختراق المعلوماتي ومكافحة الجرائم الإلكترونية</h3></div>
+   <div class="card reveal"><span class="yr">2021 · 3d</span><h3 data-k="cf5">أمن وحماية الحوسبة السحابية</h3></div>
+   <div class="card reveal"><span class="yr">2018 · 5d</span><h3 data-k="cf6">تدريب المدربين (TOT)</h3></div>
+  </div>
+  <details class="crs-all reveal">
+   <summary><i class="fas fa-list"></i><span data-k="crs_all">عرض جميع الدورات (35)</span></summary>
+   <div id="crsList"></div>
+  </details>
+ </div>
+</section>
+
 <section id="contact" style="padding-top:20px">
  <div class="wrap">
   <div class="contact reveal">
@@ -360,6 +402,10 @@ const EN={
  x2w:"2013 – 2018",x2t:"IT Technician",x2p:"Social Development Bank · IT support and systems deployment.",
  x3w:"Previously",x3t:"Private Sector",x3p:"Al-Masar Company (Saher)",
  h_cert:"Licenses & Certifications",ce1:"Saudi Data & AI Authority (SDAIA) · 2026",ce2t:"National Center for Non-Profit Sector Certificate",ce2:"National Center for Non-Profit Sector · 2026",ce3t:"10+ Professional Certificates",ce3:"See all certifications on LinkedIn",ce3g:"View all",
+ h_crs:"Training Courses",cs1:"Courses",cs2:"Training days",cs3:"Continuous learning",crs_feat:"Featured courses",
+ cf1:"Digital Transformation Journey & Cybersecurity Governance",cf2:"Governance, Risk & Compliance in the Public Sector",cf3:"Data Governance, Management & Personal Data Protection",
+ cf4:"Information Hacking & Combating Cybercrime",cf5:"Cloud Computing Security & Protection",cf6:"Training of Trainers (TOT)",crs_all:"Show all courses (35, in Arabic)",
+ g1:"Cybersecurity & Governance",g2:"Data & Technology",g3:"Digital Transformation & Management",g4:"Training & Education",
  h_cont:"Let's Connect",cp:"For research collaboration, training courses, or cybersecurity awareness talks.",mail:"Email me",
  foot:"Eng. Sultan Ayed · Cybersecurity Researcher"
 };
@@ -367,6 +413,16 @@ const TYPED={
  ar:["باحث في الأمن السيبراني","متخصص في كشف التزييف الصوتي","مدرب تقني منذ 2018"],
  en:["Cybersecurity Researcher","Voice Deepfake Detection","Technical Trainer since 2018"]
 };
+// training courses (TVTC record)
+const CRS=[
+ ["g1","fa-shield-halved",[["رحلة التحول الرقمي وحوكمة الأمن السيبراني",2022,5],["الحوكمة وإدارة المخاطر والالتزام في القطاع الحكومي",2026,4],["حوكمة وإدارة البيانات وحماية البيانات الشخصية",2026,3],["الاختراق المعلوماتي ومكافحة الجرائم الإلكترونية",2022,3],["أمن وحماية الحوسبة السحابية (الأمن السيبراني)",2021,3],["تعزيز مهارات المختصين في مجال الأمن السيبراني",2021,1]]],
+ ["g2","fa-database",[["تحليل البيانات الضخمة Big Data",2021,3],["البيانات أصل وقيمة",2021,1],["الحوسبة السحابية وإنترنت الأشياء",2020,4],["تقنيات الويب الحديثة",2020,4],["البرمجة باستخدام برنامج Matlab",2019,4],["الذكاء الاصطناعي والطائرات بدون طيار",2021,1],["تطلعات مشاريع الطاقة المتجددة والفرص الواعدة",2021,1]]],
+ ["g3","fa-chart-line",[["التحول الرقمي والحكومة الذكية",2026,5],["التجارب العالمية في الإدارة الذكية",2025,10],["دراسة الجدوى الاقتصادية",2025,5],["بناء المشروعات الريادية",2025,5],["التحول الرقمي",2020,3],["التحول الرقمي والمستقبل التقني",2019,3],["مهارات التحول الإداري وإدارة التغيير",2019,3],["إدارة الأزمات لمواجهة التحديات في المؤسسات التعليمية",2020,1],["تعزيز الابتكار والاختراع",2019,1],["الإعلام الاجتماعي",2019,3]]],
+ ["g4","fa-chalkboard-user",[["تدريب المدربين TOT",2018,5],["التوجهات والمبادرات الاستراتيجية للتدريب التقني والمهني",2022,5],["التغيير وأثره الإيجابي على التدريب",2022,5],["الملتقى السعودي الإماراتي للتدريب التقني والمهني",2021,2],["احتياجات المملكة المستقبلية من الموارد البشرية التقنية",2021,1],["المفردات التقنية الإنجليزية في المنشآت التدريبية بين النظرية والتطبيق",2021,1],["التوجيه والإرشاد المهني",2021,1],["الأزمات ومرونة التفكير في مستقبل صناعة التدريب التقني والمهني",2020,1],["إعداد المحتوى الإلكتروني وآلية التقييم",2020,4],["استخدام بوابة التدريب الإلكتروني",2020,1],["التطوع في المؤسسة (تجارب وخبرات)",2020,1],["مؤشرات التطرف الفكري",2020,1]]]
+];
+const G_AR={g1:"الأمن السيبراني والحوكمة",g2:"البيانات والتقنية",g3:"التحول الرقمي والإدارة",g4:"التدريب والتعليم"};
+document.getElementById('crsList').innerHTML=CRS.map(([g,ic,items])=>`<div class="cgrp"><h4><i class="fas ${ic}"></i><span data-k="${g}">${G_AR[g]}</span></h4>`+
+ items.sort((a,b)=>b[1]-a[1]).map(([n,y,d])=>`<div class="crow" lang="ar" dir="rtl"><span>${n}</span><span class="m">${y} · ${d}d</span></div>`).join('')+'</div>').join('');
 const els=[...document.querySelectorAll('[data-k]')];
 els.forEach(e=>e.dataset.ar=e.innerHTML);
 let lang='ar';
