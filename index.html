@@ -95,7 +95,7 @@ h1{font-size:54px;line-height:1.25;font-weight:700;margin:4px 0 10px}
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:spin 3.2s linear infinite}
 .photo .glow.blur{inset:-10px;padding:10px;border-radius:34px;filter:blur(14px);opacity:.85;background:conic-gradient(from var(--ang),transparent 0 55%,var(--blue) 70%,#E8EDF3 76%,var(--teal) 82%,transparent 95%)}
 @keyframes spin{to{--ang:360deg}}
-.photo img{position:relative;z-index:1;width:100%;height:100%;border-radius:24px;object-fit:cover;background:#fff;display:block}
+.photo img{position:relative;z-index:1;width:100%;height:100%;border-radius:24px;object-fit:cover;object-position:68% 50%;background:#fff;display:block}
 .photo .chip{position:absolute;bottom:-4px;inset-inline-end:6px;z-index:2;background:var(--card2);border:1px solid var(--line2);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--muted);display:flex;gap:8px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .photo .chip i{color:var(--teal)}
 
@@ -649,6 +649,14 @@ F.addEventListener('submit',async e=>{
 });
 
 
+
+// hero photo: stretch from the name line down to the bottom of the counters (two-column layout only)
+(function(){const ph=document.querySelector('.photo'),h1=document.querySelector('h1'),st=document.querySelector('.stats');
+ function fit(){if(innerWidth<=960){ph.style.height='';ph.style.marginTop='';ph.style.alignSelf='';return}
+  ph.style.alignSelf='start';ph.style.marginTop='0px';
+  const top=ph.getBoundingClientRect().top,a=h1.getBoundingClientRect().top+8,b=st.getBoundingClientRect().bottom;
+  ph.style.marginTop=(a-top)+'px';ph.style.height=Math.max(330,b-a)+'px'}
+ fit();addEventListener('resize',fit);addEventListener('load',fit);document.fonts&&document.fonts.ready.then(fit)})();
 
 // custom cursor: twinkling dot + ring, burst on click (mouse only)
 (function(){
