@@ -187,6 +187,27 @@ footer{padding:30px 0 40px;text-align:center;color:var(--dim);font-size:13.5px}
 .reveal{opacity:0;transform:translateY(18px);transition:.7s ease}
 .reveal.in{opacity:1;transform:none}
 
+/* CV request modal */
+.modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,12,22,.55);backdrop-filter:blur(6px)}
+.modal[hidden]{display:none}
+.mbox{position:relative;width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .25s ease}
+@keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}}
+.mbox h3{font-size:22px;margin:2px 0 4px}
+.msub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+.mclose{position:absolute;top:14px;inset-inline-end:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+#cvForm label{display:block;margin-bottom:12px}
+#cvForm label>span{display:block;font-size:13.5px;font-weight:600;margin-bottom:5px}
+#cvForm input,#cvForm select,#cvForm textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--text);outline:none;transition:.2s}
+#cvForm input:focus,#cvForm select:focus,#cvForm textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--bluesoft)}
+#cvForm .bad{border-color:#D25C5C}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.merr{color:#D25C5C;font-size:13.5px;margin-bottom:10px}
+.mbtn{width:100%;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px}
+.mbtn[disabled]{opacity:.6;cursor:wait}
+html[data-theme=light] .mbtn{color:#fff}
+.mdone{text-align:center;padding:20px 0}
+.mdone i{font-size:46px;color:var(--teal);margin-bottom:12px}
+.mdone p{color:var(--muted)}
 /* custom cursor */
 .cur-dot,.cur-ring{position:fixed;top:0;left:0;pointer-events:none;z-index:9999;border-radius:50%;opacity:0;transition:opacity .2s}
 .cur-dot{width:8px;height:8px;margin:-4px 0 0 -4px;background:var(--teal);box-shadow:0 0 10px var(--teal),0 0 20px var(--teal);animation:twinkle 1.6s ease-in-out infinite}
@@ -256,7 +277,7 @@ html.has-cur,html.has-cur *{cursor:none!important}
     <div class="stat"><b>10</b><small data-k="s5">شهادات مهنية</small></div>
    </div>
    <div class="social">
-    <a class="cvbtn" href="https://sultan-ayed.github.io/sultan-ayed-cv/" target="_blank" rel="noopener"><i class="fas fa-file-arrow-down"></i><span data-k="cv">السيرة الذاتية</span></a>
+    <a class="cvbtn" href="#cv" id="cvOpen"><i class="fas fa-file-arrow-down"></i><span data-k="cv">السيرة الذاتية</span></a>
     <a href="https://www.linkedin.com/in/sultanayed" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
     <a href="https://x.com/SU2TAN" target="_blank" rel="noopener" aria-label="X"><i class="fa-brands fa-x-twitter"></i></a>
     <a href="https://github.com/Sultan-Ayed" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
@@ -400,6 +421,41 @@ html.has-cur,html.has-cur *{cursor:none!important}
  </div>
 </section>
 
+<div class="modal" id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvTitle" hidden>
+ <div class="mbox">
+  <button class="mclose" id="cvClose" aria-label="Close"><i class="fas fa-xmark"></i></button>
+  <div id="cvFormWrap">
+   <div class="eyebrow">CV REQUEST</div>
+   <h3 id="cvTitle" data-k="m_t">طلب السيرة الذاتية</h3>
+   <p class="msub" data-k="m_s">عبّئ البيانات التالية، وأرسل لك السيرة الذاتية على بريدك في أقرب وقت.</p>
+   <form id="cvForm" novalidate>
+    <label><span data-k="m_name">الاسم الكامل</span><input name="name" required autocomplete="name"></label>
+    <label><span data-k="m_email">البريد الإلكتروني</span><input name="email" type="email" required autocomplete="email" dir="ltr"></label>
+    <label><span data-k="m_org">الجهة / المنظمة</span><input name="organization" required autocomplete="organization"></label>
+    <label><span data-k="m_pur">الغرض من طلب السيرة</span>
+     <select name="purpose" required>
+      <option value="" data-k="m_p0">اختر الغرض</option>
+      <option value="Job opportunity" data-k="m_p1">فرصة وظيفية</option>
+      <option value="Academic / University" data-k="m_p2">أكاديمي / جامعي</option>
+      <option value="Research collaboration" data-k="m_p3">تعاون بحثي</option>
+      <option value="Training / Speaking" data-k="m_p4">تدريب أو محاضرة</option>
+      <option value="Consulting" data-k="m_p5">استشارة</option>
+      <option value="Other" data-k="m_p6">أخرى</option>
+     </select></label>
+    <label><span data-k="m_msg">ملاحظات (اختياري)</span><textarea name="message" rows="3"></textarea></label>
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+    <p class="merr" id="cvErr" hidden></p>
+    <button class="btn mbtn" type="submit" id="cvSend"><i class="fas fa-paper-plane"></i><span data-k="m_send">إرسال الطلب</span></button>
+   </form>
+  </div>
+  <div id="cvDone" class="mdone" hidden>
+   <i class="fas fa-circle-check"></i>
+   <h3 data-k="m_ok">وصل طلبك، شكراً لك</h3>
+   <p data-k="m_ok2">بأرسل لك السيرة الذاتية على بريدك قريباً.</p>
+  </div>
+ </div>
+</div>
+
 <footer>© <span id="y"></span> <span data-k="foot">م. سلطان بن عايد · باحث في الأمن السيبراني</span></footer>
 
 <script>
@@ -444,6 +500,10 @@ const EN={
  cf1:"Digital Transformation Journey & Cybersecurity Governance",cf2:"Governance, Risk & Compliance in the Public Sector",cf3:"Data Governance, Management & Personal Data Protection",
  cf4:"Information Hacking & Combating Cybercrime",cf5:"Cloud Computing Security & Protection",cf6:"Training of Trainers (TOT)",crs_all:"Show all courses (35, in Arabic)",
  g1:"Cybersecurity & Governance",g2:"Data & Technology",g3:"Digital Transformation & Management",g4:"Training & Education",
+ m_t:"Request my CV",m_s:"Fill in the details below and I'll email you my CV shortly.",m_name:"Full name",m_email:"Email",m_org:"Organization",m_pur:"Purpose of request",
+ m_p0:"Select a purpose",m_p1:"Job opportunity",m_p2:"Academic / University",m_p3:"Research collaboration",m_p4:"Training / Speaking",m_p5:"Consulting",m_p6:"Other",
+ m_msg:"Notes (optional)",m_send:"Send request",m_ok:"Request received, thank you",m_ok2:"I'll send my CV to your email soon.",
+ m_e1:"Please fill in all required fields with a valid email.",m_e2:"Something went wrong. Please try again or email me directly.",
  h_cont:"Let's Connect",cp:"For research collaboration, training courses, or cybersecurity awareness talks.",mail:"Email me",
  foot:"Eng. Sultan Ayed · Cybersecurity Researcher"
 };
@@ -499,6 +559,34 @@ document.getElementById('filters').addEventListener('click',e=>{
 const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
+
+// CV request: modal form -> email notification via FormSubmit
+const CV_TO='sultanayedalotaibi@hotmail.com';
+const M=document.getElementById('cvModal'),F=document.getElementById('cvForm'),ERR=document.getElementById('cvErr');
+const AR_ERR={m_e1:'يرجى تعبئة الحقول المطلوبة وكتابة بريد صحيح.',m_e2:'صار خطأ، حاول مرة ثانية أو راسلني على البريد مباشرة.'};
+const msg=k=>lang==='en'?EN[k]:AR_ERR[k];
+function openM(e){e&&e.preventDefault();M.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>F.elements['name'].focus(),50)}
+function closeM(){M.hidden=true;document.body.style.overflow='';document.getElementById('cvFormWrap').hidden=false;document.getElementById('cvDone').hidden=true;ERR.hidden=true;F.querySelectorAll('.bad').forEach(i=>i.classList.remove('bad'))}
+document.getElementById('cvOpen').onclick=openM;
+document.getElementById('cvClose').onclick=closeM;
+M.addEventListener('click',e=>{if(e.target===M)closeM()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!M.hidden)closeM()});
+if(location.hash==='#cv')openM();
+F.addEventListener('submit',async e=>{
+  e.preventDefault();ERR.hidden=true;
+  let ok=true;[...F.querySelectorAll('[required]')].forEach(i=>{const v=i.value.trim()&&(i.type!=='email'||/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(i.value));i.classList.toggle('bad',!v);if(!v)ok=false});
+  if(!ok){ERR.textContent=msg('m_e1');ERR.hidden=false;return}
+  if(F.elements['_honey'].value)return;
+  const btn=document.getElementById('cvSend');btn.disabled=true;
+  const d={name:F.elements['name'].value.trim(),email:F.elements['email'].value.trim(),organization:F.elements['organization'].value.trim(),purpose:F.elements['purpose'].value,message:F.elements['message'].value.trim()||'-',
+    page_language:lang,_subject:'CV request: '+F.elements['name'].value.trim()+' ('+F.elements['organization'].value.trim()+')',_template:'table',_captcha:'false',_replyto:F.elements['email'].value.trim()};
+  try{const r=await fetch('https://formsubmit.co/ajax/'+CV_TO,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(d)});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||j.success==='false'||j.success===false)throw 0;
+    document.getElementById('cvFormWrap').hidden=true;document.getElementById('cvDone').hidden=false;F.reset();
+  }catch(_){ERR.textContent=msg('m_e2');ERR.hidden=false}
+  finally{btn.disabled=false}
+});
 
 // theme toggle
 const thIc=document.getElementById('themeIc');
