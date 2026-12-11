@@ -61,7 +61,7 @@ h1{font-size:54px;line-height:1.25;font-weight:700;margin:4px 0 10px}
 .role span{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
 .lead{color:var(--muted);font-size:16.5px;max-width:580px}
 .badge{display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-size:13.5px;font-weight:600;color:var(--badge);
-  padding:6px 14px;border-radius:999px;border:1px solid rgba(127,184,176,.35);background:rgba(127,184,176,.08)}
+  padding:6px 14px;border-radius:14px;line-height:1.6;border:1px solid rgba(127,184,176,.35);background:rgba(127,184,176,.08)}
 .badge i{width:7px;height:7px;border-radius:50%;background:var(--teal)}
 .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:22px;max-width:640px}
 .stat{min-width:0;padding:12px 8px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:center}
@@ -168,7 +168,7 @@ footer{padding:30px 0 40px;text-align:center;color:var(--dim);font-size:13.5px}
 /* CV request modal */
 .modal{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(6,12,22,.55);backdrop-filter:blur(6px)}
 .modal[hidden]{display:none}
-.mbox{position:relative;width:100%;max-width:460px;max-height:92vh;overflow:auto;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .25s ease}
+.mbox{position:relative;width:100%;max-width:460px;max-height:92vh;overflow-y:auto;overflow-x:hidden;background:var(--card);border:1px solid var(--line2);border-radius:20px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.35);animation:pop .25s ease}
 @keyframes pop{from{transform:translateY(12px) scale(.98);opacity:0}}
 .mbox h3{font-size:22px;margin:2px 0 4px}
 .msub{color:var(--muted);font-size:14.5px;margin-bottom:16px}
@@ -178,7 +178,7 @@ footer{padding:30px 0 40px;text-align:center;color:var(--dim);font-size:13.5px}
 #cvForm input,#cvForm select,#cvForm textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);color:var(--text);outline:none;transition:.2s}
 #cvForm input:focus,#cvForm select:focus,#cvForm textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px var(--bluesoft)}
 #cvForm .bad{border-color:#D25C5C}
-.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
+.hp{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;border:0!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;clip-path:inset(50%)!important;white-space:nowrap!important;opacity:0}
 .merr{color:#D25C5C;font-size:13.5px;margin-bottom:10px}
 .mbtn{width:100%;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px}
 .mbtn[disabled]{opacity:.6;cursor:wait}
@@ -244,7 +244,7 @@ html.has-cur,html.has-cur *{cursor:none!important}
    <h1><span data-k="name">م. سلطان بن عايد</span><i class="fas fa-circle-check verified" title="Verified"></i></h1>
    <div class="role"><span class="typed" id="typed"></span></div>
    <p class="lead" data-k="lead">أبحث في كشف التزييف الصوتي العربي وأمن أنظمة تحويل النص إلى كلام (TTS)، وأدرّب في الأمن السيبراني منذ 2018. أصنع محتوى للتوعية السيبرانية، وأبني منصات وأدوات تعليمية تخدم المتحدثين بالعربية.</p>
-   <div class="badge"><i></i><span data-k="badge">مدرب ومقيّم أمن سيبراني @ المؤسسة العامة للتدريب التقني والمهني</span></div>
+   <div class="badge"><i></i><span data-k="badge">« باحث في الأمن السيبراني، ومهتم بنشر الوعي الرقمي وتعزيز ثقافة الحماية »</span></div>
    <div class="stats">
     <div class="stat"><b>8+</b><small data-k="s1">سنوات في التدريب</small></div>
     <div class="stat"><b>PhD</b><small data-k="s2">باحث دكتوراه</small></div>
@@ -439,7 +439,7 @@ const EN={
  navname:"Sultan Ayed",cv:"View CV",n1:"About",n2:"Focus",n3:"Projects",n4:"Journey",n5:"Contact",
  hello:"Hello, It's Me",name:"Eng. Sultan Ayed",
  lead:"I research Arabic speech deepfake detection and the security of Text-to-Speech (TTS) systems, and I've been training in cybersecurity since 2018. I create cybersecurity awareness content and build educational platforms and tools for Arabic speakers.",
- badge:"Cybersecurity Trainer & Assessor @ TVTC",
+ badge:"“Cybersecurity researcher, passionate about digital awareness and a culture of protection”",
  s1:"Years Training",s2:"Doctoral Research",s3:"UTS · Honours",s4:"Projects & Tools",s5:"Certifications",loc:"Riyadh, Saudi Arabia",
  h_about:"About Me",
  ab1:"Cybersecurity researcher specialising in training and education. My PhD research focuses on <b style=\"color:var(--text)\">detecting Arabic speech deepfakes</b> and protecting Text-to-Speech systems from misuse, at a time when a familiar voice no longer proves who is speaking.",
