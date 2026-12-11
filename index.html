@@ -181,8 +181,6 @@ footer{padding:30px 0 40px;text-align:center;color:var(--dim);font-size:13.5px}
 .hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0}
 .merr{color:#D25C5C;font-size:13.5px;margin-bottom:10px}
 .mbtn{width:100%;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:15px}
-.mfall{margin-bottom:10px;background:transparent;border:1px solid var(--blue);color:var(--blue)}
-.mfall:hover{background:var(--bluesoft)}
 .mbtn[disabled]{opacity:.6;cursor:wait}
 .mdone{text-align:center;padding:20px 0}
 .mdone i{font-size:46px;color:var(--teal);margin-bottom:12px}
@@ -423,7 +421,6 @@ html.has-cur,html.has-cur *{cursor:none!important}
     <label><span data-k="m_msg">ملاحظات (اختياري)</span><textarea name="message" rows="3"></textarea></label>
     <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
     <p class="merr" id="cvErr" hidden></p>
-    <a class="btn mbtn mfall" id="cvMail" href="#" hidden><i class="fas fa-envelope"></i><span data-k="m_mail">أرسل الطلب عبر البريد</span></a>
     <button class="btn mbtn" type="submit" id="cvSend"><i class="fas fa-paper-plane"></i><span data-k="m_send">إرسال الطلب</span></button>
    </form>
   </div>
@@ -481,8 +478,8 @@ const EN={
  g1:"Cybersecurity & Governance",g2:"Data & Technology",g3:"Digital Transformation & Management",g4:"Training & Education",
  m_t:"Request my CV",m_s:"Fill in the details below and I'll email you my CV shortly.",m_name:"Full name",m_email:"Email",m_org:"Organization",m_pur:"Purpose of request",
  m_p0:"Select a purpose",m_p1:"Job opportunity",m_p2:"Academic / University",m_p3:"Research collaboration",m_p4:"Training / Speaking",m_p5:"Consulting",m_p6:"Other",
- m_msg:"Notes (optional)",m_send:"Send request",m_mail:"Send the request by email instead",m_ok:"Request received, thank you",m_ok2:"I'll send my CV to your email soon.",
- m_e1:"Please fill in all required fields with a valid email.",m_e2:"The form couldn't send right now. Use the button below to send your request by email.",
+ m_msg:"Notes (optional)",m_send:"Send request",m_ok:"Request received, thank you",m_ok2:"I'll send my CV to your email soon.",
+ m_e1:"Please fill in all required fields with a valid email.",m_e2:"The form couldn't send right now. Please try again in a moment.",
  h_cont:"Let's Connect",cp:"For research collaboration, training courses, or cybersecurity awareness talks.",mail:"Email me",
  foot:"Eng. Sultan Ayed · Cybersecurity Researcher"
 };
@@ -539,16 +536,13 @@ const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.t
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 document.querySelectorAll('#links a').forEach(a=>a.addEventListener('click',()=>document.getElementById('links').classList.remove('open')));
 
-function showMail(d){const a=document.getElementById('cvMail');
-  const body=`Name: ${d.name}\nEmail: ${d.email}\nOrganization: ${d.organization}\nPurpose: ${d.purpose}\nNotes: ${d.message}`;
-  a.href='mailto:'+CV_TO+'?subject='+encodeURIComponent(d._subject)+'&body='+encodeURIComponent(body);a.hidden=false}
 // CV request: modal form -> email notification via FormSubmit
 const CV_TO='sultanayedalotaibi@hotmail.com';
 const M=document.getElementById('cvModal'),F=document.getElementById('cvForm'),ERR=document.getElementById('cvErr');
-const AR_ERR={m_e1:'يرجى تعبئة الحقول المطلوبة وكتابة بريد صحيح.',m_e2:'تعذّر إرسال النموذج الآن. استخدم الزر بالأسفل لإرسال طلبك عبر البريد.'};
+const AR_ERR={m_e1:'يرجى تعبئة الحقول المطلوبة وكتابة بريد صحيح.',m_e2:'تعذّر إرسال الطلب الآن، حاول مرة ثانية بعد قليل.'};
 const msg=k=>lang==='en'?EN[k]:AR_ERR[k];
 function openM(e){e&&e.preventDefault();M.hidden=false;document.body.style.overflow='hidden';setTimeout(()=>F.elements['name'].focus(),50)}
-function closeM(){M.hidden=true;document.body.style.overflow='';document.getElementById('cvFormWrap').hidden=false;document.getElementById('cvDone').hidden=true;ERR.hidden=true;document.getElementById('cvMail').hidden=true;F.querySelectorAll('.bad').forEach(i=>i.classList.remove('bad'))}
+function closeM(){M.hidden=true;document.body.style.overflow='';document.getElementById('cvFormWrap').hidden=false;document.getElementById('cvDone').hidden=true;ERR.hidden=true;F.querySelectorAll('.bad').forEach(i=>i.classList.remove('bad'))}
 document.getElementById('cvOpen').onclick=openM;
 document.getElementById('cvClose').onclick=closeM;
 M.addEventListener('click',e=>{if(e.target===M)closeM()});
@@ -566,7 +560,7 @@ F.addEventListener('submit',async e=>{
     const j=await r.json().catch(()=>({}));
     if(!r.ok||j.success==='false'||j.success===false){console.warn('FormSubmit:',r.status,j.message||j);throw 0}
     document.getElementById('cvFormWrap').hidden=true;document.getElementById('cvDone').hidden=false;F.reset();
-  }catch(_){ERR.textContent=msg('m_e2');ERR.hidden=false;showMail(d)}
+  }catch(_){ERR.textContent=msg('m_e2');ERR.hidden=false}
   finally{btn.disabled=false}
 });
 
